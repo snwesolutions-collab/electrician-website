@@ -1,0 +1,396 @@
+
+.home-page {
+  width: 100%;
+  overflow: hidden;
+  background: #080d17;
+  color: #f5f7fa;
+}
+
+/* Common styles */
+
+.section-tag {
+  display: inline-block;
+  color: #00d4ff;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  margin-bottom: 18px;
+}
+
+.home-page h2 {
+  font-family: "Space Grotesk", sans-serif;
+  font-size: clamp(30px, 4vw, 48px);
+  line-height: 1.2;
+  font-weight: 700;
+}
+
+.home-page h2 span {
+  color: #00c8f0;
+}
+
+.home-page p {
+  color: #a6b0c0;
+  line-height: 1.8;
+  font-size: 15px;
+}
+
+.primary-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: 24px;
+  padding: 14px 24px;
+  border-radius: 6px;
+  background: #ff8a24;
+  color: #080d17;
+  text-decoration: none;
+  font-weight: 700;
+  transition: 0.3s ease;
+}
+
+.primary-btn:hover {
+  background: #ffa64d;
+  transform: translateY(-3px);
+}
+
+/* About Section */
+
+.about-section {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  gap: 70px;
+  padding: 110px 9%;
+}
+
+.about-content h2 {
+  max-width: 570px;
+  margin-bottom: 22px;
+}
+
+.about-content p {
+  max-width: 540px;
+}
+
+.about-visual {
+  position: relative;
+  min-height: 390px;
+}
+
+.about-image-card {
+  min-height: 390px;
+  border-radius: 16px;
+  background:
+    linear-gradient(0deg, rgba(5, 12, 23, 0.95), rgba(5, 12, 23, 0.1)),
+    url("https://images.unsplash.com/photo-1621905251189-08b45d6a269e?w=1000")
+    center/cover;
+  border: 1px solid #24354a;
+}
+
+.about-image-overlay {
+  position: absolute;
+  bottom: 55px;
+  left: 28px;
+}
+
+.about-image-overlay span {
+  color: #00d4ff;
+  font-size: 10px;
+  letter-spacing: 2px;
+}
+
+.about-image-overlay h3 {
+  font-size: 26px;
+  margin-top: 10px;
+}
+
+.experience-card {
+  position: absolute;
+  bottom: -25px;
+  left: -35px;
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  padding: 18px 22px;
+  background: #111d2d;
+  border: 1px solid #26394e;
+  border-radius: 10px;
+  box-shadow: 0 15px 40px #0005;
+}
+
+.experience-icon {
+  font-size: 30px;
+}
+
+.experience-card h3 {
+  font-size: 15px;
+  margin-bottom: 4px;
+}
+
+.experience-card p {
+  font-size: 12px;
+  margin: 0;
+}
+
+/* Services Section */
+
+.home-services {
+  padding: 100px 9%;
+  background: #0c1422;
+}
+
+.section-heading {
+  max-width: 650px;
+  margin: 0 auto 55px;
+  text-align: center;
+}
+
+.section-heading h2 {
+  margin-bottom: 18px;
+}
+
+.home-service-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 22px;
+}
+
+.home-service-card {
+  padding: 30px;
+  background: #111d2d;
+  border: 1px solid #25374d;
+  border-radius: 12px;
+  transition: 0.3s ease;
+}
+
+.home-service-card:hover {
+  transform: translateY(-7px);
+  border-color: #00c8f0;
+  box-shadow: 0 15px 35px #00c8f010;
+}
+
+.service-card-icon {
+  display: grid;
+  place-items: center;
+  width: 52px;
+  height: 52px;
+  border-radius: 10px;
+  background: #00c8f01a;
+  font-size: 25px;
+  margin-bottom: 22px;
+}
+
+.home-service-card h3 {
+  font-size: 19px;
+  margin-bottom: 12px;
+}
+
+.home-service-card p {
+  min-height: 75px;
+  font-size: 13px;
+}
+
+.home-service-card a {
+  display: inline-block;
+  margin-top: 12px;
+  color: #00d4ff;
+  font-size: 13px;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+/* Why Choose Us */
+
+.why-section {
+  padding: 100px 9%;
+}
+
+.why-heading {
+  max-width: 650px;
+  margin-bottom: 50px;
+}
+
+.why-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 20px;
+}
+
+.why-card {
+  padding: 28px 22px;
+  background: #111d2d;
+  border: 1px solid #25374d;
+  border-radius: 10px;
+}
+
+.why-card > span {
+  display: block;
+  color: #00d4ff;
+  font-size: 14px;
+  font-weight: 700;
+  margin-bottom: 25px;
+}
+
+.why-card h3 {
+  font-size: 17px;
+  margin-bottom: 12px;
+}
+
+.why-card p {
+  font-size: 13px;
+}
+
+/* AMC Section */
+
+.amc-section {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 30px;
+  margin: 20px 9% 100px;
+  padding: 60px;
+  border: 1px solid #21445a;
+  border-radius: 16px;
+  background: linear-gradient(120deg, #102438, #0b1726);
+}
+
+.amc-section > div:first-child {
+  max-width: 650px;
+}
+
+.amc-section h2 {
+  margin-bottom: 15px;
+}
+
+.amc-icon {
+  font-size: 100px;
+}
+
+/* Contact Section */
+
+.contact-section {
+  padding: 100px 20px;
+  text-align: center;
+  background: #0c1422;
+}
+
+.contact-section h2 {
+  max-width: 650px;
+  margin: 0 auto 15px;
+}
+
+.contact-section p {
+  max-width: 500px;
+  margin: 0 auto;
+}
+
+/* Footer */
+
+.home-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 25px;
+  padding: 35px 9%;
+  background: #060a12;
+  border-top: 1px solid #1c2a3c;
+}
+
+.home-footer h3 {
+  font-size: 19px;
+  letter-spacing: 1px;
+}
+
+.home-footer h3 span {
+  color: #00c8f0;
+}
+
+.home-footer p {
+  font-size: 12px;
+  margin-top: 8px;
+}
+
+/* Responsive */
+
+@media (max-width: 1000px) {
+  .about-section {
+    gap: 40px;
+    padding: 80px 6%;
+  }
+
+  .home-services,
+  .why-section {
+    padding: 80px 6%;
+  }
+
+  .home-service-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .why-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 700px) {
+  .about-section {
+    grid-template-columns: 1fr;
+    padding: 65px 6%;
+  }
+
+  .about-visual {
+    min-height: 300px;
+    margin: 10px 10px 20px;
+  }
+
+  .about-image-card {
+    min-height: 300px;
+  }
+
+  .experience-card {
+    left: -10px;
+  }
+
+  .home-services,
+  .why-section {
+    padding: 65px 6%;
+  }
+
+  .home-service-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .why-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .amc-section {
+    margin: 10px 6% 65px;
+    padding: 30px 24px;
+  }
+
+  .amc-icon {
+    font-size: 55px;
+  }
+
+  .home-footer {
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 30px 6%;
+  }
+}
+
+@media (max-width: 450px) {
+  .why-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .amc-section {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .about-image-overlay h3 {
+    font-size: 21px;
+  }
+}
