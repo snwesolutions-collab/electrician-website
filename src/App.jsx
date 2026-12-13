@@ -302,7 +302,7 @@ function App() {
           </p>
         </div>
 
-        <a href="tel:+910000000000" className="primary-btn">
+        <a href="tel:+919490051199" className="primary-btn">
           <Phone size={18} />
           Call Us
         </a>
