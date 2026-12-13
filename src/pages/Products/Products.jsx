@@ -15,7 +15,7 @@ import Navbar from "../../components/Navbar/Navbar";
 import "./Products.css";
 
 // Google Apps Script URL from your .env file
-const GOOGLE_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbwOSr8B0al1plSSBgmfKjeHuPNX2NL0g0rdmaP-XjHTA0q8XZasDiWaKNZVJBSWTYbc1g/exec";
+const GOOGLE_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbzN1WwEIVyVcUOdOFbVM2LvIgsLGjakwW6poXf76cLf1Ir1SiTCQ6KdaIA4EKWgDjVj/exec";
 
 const products = [
   {

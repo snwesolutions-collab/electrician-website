@@ -25,8 +25,8 @@ import {
 import Navbar from "../../components/Navbar/Navbar";
 import "./BookService.css";
 
-// Paste your deployed Google Apps Script Web App URL here.
-const GOOGLE_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbwOSr8B0al1plSSBgmfKjeHuPNX2NL0g0rdmaP-XjHTA0q8XZasDiWaKNZVJBSWTYbc1g/exechttps://script.google.com/macros/s/AKfycbwOSr8B0al1plSSBgmfKjeHuPNX2NL0g0rdmaP-XjHTA0q8XZasDiWaKNZVJBSWTYbc1g/exec";
+// Set VITE_GOOGLE_SCRIPT_URL in the project root .env file.
+const GOOGLE_SCRIPT_URL = import.meta.env.VITE_GOOGLE_SCRIPT_URL;
 
 const indianStates = [
   "Andhra Pradesh",
@@ -242,11 +242,10 @@ function BookService() {
 
     if (submitting) return;
 
-    if (
-      !GOOGLE_SCRIPT_URL ||
-      GOOGLE_SCRIPT_URL === "PASTE_YOUR_WEB_APP_URL_HERE"
-    ) {
-      setError("Please add your Google Apps Script URL in BookService.jsx.");
+    if (!GOOGLE_SCRIPT_URL) {
+      setError(
+        "Google Sheets connection URL is missing. Please configure VITE_GOOGLE_SCRIPT_URL in your .env file."
+      );
       return;
     }
 
@@ -260,6 +259,7 @@ function BookService() {
       form.scheduleType === "slots" ? form.time : form.preferredTime;
 
     const fullAddress = `${form.address}, ${form.area}`;
+    const bookingId = `SRV-${Date.now()}`;
 
     const completeDescription = [
       `Issue: ${form.issue || "General service request"}`,
@@ -271,6 +271,7 @@ function BookService() {
 
     const payload = {
       action: "serviceBooking",
+      bookingId,
       name: form.name.trim(),
       phone: form.phone.trim(),
       email: form.email.trim(),
@@ -284,31 +285,28 @@ function BookService() {
     };
 
     try {
-      const response = await fetch(GOOGLE_SCRIPT_URL, {
+      // Apps Script web apps may not expose a CORS-readable response to browsers.
+      // no-cors sends the request, but the browser cannot confirm whether Apps Script saved it.
+      await fetch(GOOGLE_SCRIPT_URL, {
         method: "POST",
+        mode: "no-cors",
         headers: {
           "Content-Type": "text/plain;charset=utf-8",
         },
         body: JSON.stringify(payload),
       });
 
-      const result = await response.json();
-
-      if (!result.success) {
-        throw new Error(result.message || "Unable to submit your booking.");
-      }
-
       setBooking({
         ...form,
-        bookingId: result.reference,
-        status: "Pending",
+        bookingId,
+        status: "Submission sent - confirmation pending",
       });
 
       window.scrollTo({ top: 0, behavior: "smooth" });
     } catch (err) {
       console.error("Booking submission error:", err);
       setError(
-        "We couldn't confirm your booking. Please try again. If the problem continues, contact our team."
+        "We couldn't send your booking. Please check your internet connection and try again."
       );
     } finally {
       setSubmitting(false);
@@ -982,7 +980,7 @@ function BookService() {
                 <p>
                   Contact our team if you need help with your booking.
                 </p>
-                <a href="tel:+910000000000">
+                <a href="tel:9490051199">
                   Call Support <ArrowRight size={15} />
                 </a>
               </div>
