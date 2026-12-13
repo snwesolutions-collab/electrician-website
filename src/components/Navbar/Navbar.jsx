@@ -15,7 +15,8 @@ const navLinks = [
   { name: "Contact", href: "#contact" },
 ];
 
-const BUSINESS_PHONE = "+910000000000";
+// Replace with your actual business mobile number.
+const BUSINESS_PHONE = "+919490051199";
 
 function Navbar() {
   const [menuOpen, setMenuOpen] = useState(false);
@@ -29,7 +30,6 @@ function Navbar() {
     return document.querySelector(".navbar")?.offsetHeight || 82;
   }, []);
 
-  // Reliable section scrolling
   const scrollToSection = useCallback((sectionId) => {
     if (scrollTimer.current) {
       clearTimeout(scrollTimer.current);
@@ -54,7 +54,6 @@ function Navbar() {
       return true;
     };
 
-    // Retry briefly in case the page is still rendering.
     if (!scroll()) {
       let attempts = 0;
 
@@ -70,7 +69,6 @@ function Navbar() {
     }
   }, [getHeaderOffset]);
 
-  // Navigate to a homepage section from any route
   const goToSection = useCallback((sectionId) => {
     setMenuOpen(false);
 
@@ -83,7 +81,6 @@ function Navbar() {
     scrollToSection(sectionId);
   }, [location.pathname, navigate, scrollToSection]);
 
-  // Handle navigation after arriving from another page
   useEffect(() => {
     if (location.pathname !== "/") {
       setActiveSection("");
@@ -101,7 +98,6 @@ function Navbar() {
     return () => clearTimeout(timer);
   }, [location.pathname, location.hash, scrollToSection]);
 
-  // Detect the active homepage section
   useEffect(() => {
     if (location.pathname !== "/") return;
 
