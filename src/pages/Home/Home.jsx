@@ -182,7 +182,7 @@ const Home = () => {
             From a small repair to a complete installation, we're ready
             to help.
           </p>
-          <a href="tel:+910000000000" className="primary-btn">
+          <a href="tel:+919490051199" className="primary-btn">
             Contact Us Now ↗
           </a>
         </section>
