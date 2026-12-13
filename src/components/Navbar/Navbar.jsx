@@ -1,4 +1,4 @@
-=
+
 import React, { useCallback, useEffect, useRef, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import { useLocation, useNavigate } from "react-router-dom";
@@ -15,7 +15,6 @@ const navLinks = [
   { name: "Contact", href: "#contact" },
 ];
 
-// Business mobile number
 const BUSINESS_PHONE = "9490051199";
 
 function Navbar() {
@@ -37,6 +36,7 @@ function Navbar() {
 
     const scroll = () => {
       const section = document.getElementById(sectionId);
+
       if (!section) return false;
 
       const top =
@@ -58,6 +58,7 @@ function Navbar() {
 
       const retry = () => {
         attempts += 1;
+
         if (!scroll() && attempts < 15) {
           scrollTimer.current = setTimeout(retry, 100);
         }
@@ -127,6 +128,7 @@ function Navbar() {
 
     const onScroll = () => {
       if (ticking) return;
+
       ticking = true;
 
       requestAnimationFrame(() => {
