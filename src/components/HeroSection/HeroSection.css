@@ -150,4 +150,22 @@
   .hero-buttons a {
     width: 100%;
   }
+
+.hero-buttons {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 14px;
+}
+
+.hero-products-btn {
+  border-color: var(--accent-cyan);
+  color: var(--accent-cyan);
+}
+
+.hero-products-btn:hover {
+  background: var(--accent-cyan);
+  color: #06111d;
+}
+
 }

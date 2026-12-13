@@ -35,9 +35,14 @@ export default function HeroSection() {
           <ServiceIcons />
 
           <div className="hero-buttons">
-            <a href="#booking" className="primary-btn">
+            <a href="/book-service" className="primary-btn">
               Book a Service <ArrowRight size={18} />
             </a>
+
+            <a href="/products" className="outline-btn hero-products-btn">
+              Book Products <ArrowRight size={18} />
+            </a>
+
             <a href="#services" className="outline-btn">
               Explore Services
             </a>
@@ -58,6 +63,7 @@ export default function HeroSection() {
             src="https://images.unsplash.com/photo-1581092160562-40aa08e78837?w=1200"
             alt="Professional technician at work"
           />
+
           <div className="image-caption">
             <span className="live-dot" />
             Professional Installation & Maintenance
