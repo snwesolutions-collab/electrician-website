@@ -1,4 +1,4 @@
-
+=
 import React, { useCallback, useEffect, useRef, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import { useLocation, useNavigate } from "react-router-dom";
@@ -15,8 +15,8 @@ const navLinks = [
   { name: "Contact", href: "#contact" },
 ];
 
-// Replace with your actual business mobile number.
-const BUSINESS_PHONE = "+919490051199";
+// Business mobile number
+const BUSINESS_PHONE = "9490051199";
 
 function Navbar() {
   const [menuOpen, setMenuOpen] = useState(false);
@@ -37,7 +37,6 @@ function Navbar() {
 
     const scroll = () => {
       const section = document.getElementById(sectionId);
-
       if (!section) return false;
 
       const top =
@@ -59,7 +58,6 @@ function Navbar() {
 
       const retry = () => {
         attempts += 1;
-
         if (!scroll() && attempts < 15) {
           scrollTimer.current = setTimeout(retry, 100);
         }
@@ -129,7 +127,6 @@ function Navbar() {
 
     const onScroll = () => {
       if (ticking) return;
-
       ticking = true;
 
       requestAnimationFrame(() => {
@@ -239,7 +236,10 @@ function Navbar() {
           {renderLinks()}
         </nav>
 
-        <a href={`tel:${BUSINESS_PHONE}`} className="navbar-contact">
+        <a
+          href={`tel:${BUSINESS_PHONE}`}
+          className="navbar-contact"
+        >
           <Phone size={16} />
           <span>Get in Touch</span>
           <ArrowRight size={15} />
@@ -272,7 +272,10 @@ function Navbar() {
           >
             {renderLinks(true)}
 
-            <a href={`tel:${BUSINESS_PHONE}`} className="mobile-contact">
+            <a
+              href={`tel:${BUSINESS_PHONE}`}
+              className="mobile-contact"
+            >
               <Phone size={17} />
               Contact Us
             </a>
